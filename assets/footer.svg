@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 170" width="1300" height="170" role="img" aria-labelledby="ft fd">
+  <title id="ft">如果这里的某个工具替你省下了十分钟，一颗 Star 就是最好的鼓励。If any tool here saves you ten minutes, a star means the world.</title>
+  <desc id="fd">Closing footer card for Dawson's GitHub profile linking to view.dawsondx.top.</desc>
+  <style>
+    @keyframes cur {
+      0%, 49.9% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cur { animation: cur 1.1s steps(1) infinite; }
+    @keyframes dot {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .d1 { animation: dot 3.2s ease-in-out infinite; }
+    .d2 { animation: dot 3.2s ease-in-out -0.8s infinite; }
+    .d3 { animation: dot 3.2s ease-in-out -1.6s infinite; }
+    .d4 { animation: dot 3.2s ease-in-out -2.4s infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <clipPath id="fc"><rect width="1300" height="170" rx="20"/></clipPath>
+    <radialGradient id="fglow" cx="0.82" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#F0B429" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#0E1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#fc)">
+    <rect width="1300" height="170" fill="#0E1117"/>
+    <rect width="1300" height="170" fill="url(#fglow)"/>
+    <path d="M0 0V170M26 0V170M52 0V170M78 0V170M104 0V170M130 0V170M156 0V170M182 0V170M208 0V170M234 0V170M260 0V170M286 0V170M312 0V170M338 0V170M364 0V170M390 0V170M416 0V170M442 0V170M468 0V170M494 0V170M520 0V170M546 0V170M572 0V170M598 0V170M624 0V170M650 0V170M676 0V170M702 0V170M728 0V170M754 0V170M780 0V170M806 0V170M832 0V170M858 0V170M884 0V170M910 0V170M936 0V170M962 0V170M988 0V170M1014 0V170M1040 0V170M1066 0V170M1092 0V170M1118 0V170M1144 0V170M1170 0V170M1196 0V170M1222 0V170M1248 0V170M1274 0V170M1300 0V170M0 0H1300M0 26H1300M0 52H1300M0 78H1300M0 104H1300M0 130H1300M0 156H1300" stroke="rgba(255,255,255,0.036)" stroke-width="1"/>
+
+    <text x="86" y="74" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="26" font-weight="700" fill="#F4F5F7">如果这里的某个工具替你省下了十分钟，一颗 Star 就是最好的鼓励。</text>
+    <rect class="cur" x="872" y="52" width="9" height="24" rx="1.5" fill="#F0B429"/>
+
+    <text x="86" y="108" font-family='Georgia, "Times New Roman", "Songti SC", serif' font-size="17" font-style="italic" fill="#9CA3AF">If any tool here saves you ten minutes, a star means the world. Thanks for stopping by.</text>
+
+    <g transform="translate(86, 134)">
+      <rect class="d1" x="0" y="0" width="9" height="9" rx="2" fill="#4C8DFF"/>
+      <rect class="d2" x="15" y="0" width="9" height="9" rx="2" fill="#0F9D7A"/>
+      <rect class="d3" x="30" y="0" width="9" height="9" rx="2" fill="#E86A4A"/>
+      <rect class="d4" x="45" y="0" width="9" height="9" rx="2" fill="#4D6BFE"/>
+      <text x="68" y="8.5" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12.5" letter-spacing="1.1" fill="#8B949E">IDEAS INTO SYSTEMS  ·  DAWSON  ·  VIEW.DAWSONDX.TOP</text>
+    </g>
+
+    <g transform="translate(1032, 62)">
+      <rect x="0" y="0" width="188" height="46" rx="23" fill="rgba(255,255,255,0.06)" stroke="rgba(240,180,41,0.58)" stroke-width="1.3"/>
+      <text x="94" y="28" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13.5" font-weight="600" fill="#F4F5F7">view.dawsondx.top ↗</text>
+    </g>
+  </g>
+</svg>
