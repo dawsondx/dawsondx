@@ -35,10 +35,10 @@
 
 <a href="https://github.com/dawsondx/Doc2Exam"><img src="assets/card-doc2exam.svg" width="100%" alt="Doc2Exam：制度文档进，可追溯的双版 Word 试卷出。"></a>
 
-<b>制度文档进，可追溯的双版 Word 试卷出。</b>不做大模型抽卡，把出题链路改造成「AI 初稿 + 人工复核门禁」：程序级 `SourceBlock` 锁定原文页码与段落，杜绝伪造出处，支持 BYOK 纯浏览器直连与本地自托管，一键导出题目版与答案解析版双 Word。<br>
-<b>Turn PDF/DOCX policy manuals into auditable Word exams.</b> Replaces LLM guesswork with deterministic `SourceBlock` provenance, an 8-step state machine, and a mandatory human review gate—running 100% locally or via browser BYOK.
+<b>制度文档进，可追溯的双版 Word 试卷出。</b>新版三阶段工作台把出题链路改造成「准备出卷 → 人工复核门禁 → 双版交付」：支持一键出题与先审考点双路径，程序级 `SourceBlock` 锁定原文页码与段落，线上提供自带 Key 正式版与一键免 Key 模拟体验，复核通过后一键导出题目版与答案解析版双 Word。<br>
+<b>Turn PDF/DOCX policy manuals into auditable Word exams.</b> A streamlined 3-stage workbench (prepare, human review gate, dual Word export) with one-click generation or point-first selection, deterministic `SourceBlock` provenance, and both browser BYOK and zero-key interactive demo.
 
-<a href="https://doc2exam.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Try_Online_BYOK-在线体验-B93829?style=for-the-badge" alt="Try Doc2Exam online"></a> <a href="https://github.com/dawsondx/Doc2Exam"><img src="https://img.shields.io/github/stars/dawsondx/Doc2Exam?style=for-the-badge&amp;logo=github&amp;label=Doc2Exam&amp;color=E86A4A" alt="Doc2Exam on GitHub"></a>
+<a href="https://doc2exam.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Try_Online_BYOK-在线体验-B93829?style=for-the-badge" alt="Try Doc2Exam online"></a> <a href="https://doc2exam.dawsondx.top/demo/"><img src="https://img.shields.io/badge/Free_Demo-免Key体验-4A252A?style=for-the-badge" alt="Try Doc2Exam zero-key demo"></a> <a href="https://github.com/dawsondx/Doc2Exam"><img src="https://img.shields.io/github/stars/dawsondx/Doc2Exam?style=for-the-badge&amp;logo=github&amp;label=Doc2Exam&amp;color=E86A4A" alt="Doc2Exam on GitHub"></a>
 
 <img src="assets/divider-dsh.svg" width="100%" alt="Section divider for DeepSeek Harness plugins">
 

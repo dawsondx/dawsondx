@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import argparse
 import base64
 import math
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -18,9 +20,12 @@ SOURCE_DIR = ASSETS / "source"
 ASSETS.mkdir(parents=True, exist_ok=True)
 SOURCE_DIR.mkdir(parents=True, exist_ok=True)
 
-RAW_BASE = Path(r"C:\Users\dawso\.gemini\antigravity\brain\d254079f-61db-433c-a6e6-c922ed2fd9a7\scratch\raw-assets")
+RAW_BASE = Path(os.environ.get("PROFILE_RAW_BASE", str(ROOT / "raw-assets")))
 RAW_REPOS = RAW_BASE / "repos"
 RAW_DSH = RAW_BASE / "dsh-renders"
+DOC2EXAM_DEFAULT_DIR = Path(
+    os.environ.get("DOC2EXAM_SCREENSHOTS_DIR", str(SOURCE_DIR / "doc2exam-frames"))
+)
 
 FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
 FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace'
@@ -53,6 +58,37 @@ def fit_screenshot(img_path: Path, bg_rgb: tuple[int, int, int], mode: str = "to
         canvas = Image.new("RGB", (STAGE_W, STAGE_H), bg_rgb)
         canvas.paste(resized, ((STAGE_W - nw) // 2, (STAGE_H - nh) // 2))
         return canvas
+
+    if mode == "paper_card":
+        # Present wide/document sample inside a clean white paper sheet well above the 46px bottom scrim
+        canvas = Image.new("RGBA", (STAGE_W, STAGE_H), (*bg_rgb, 255))
+        draw = ImageDraw.Draw(canvas)
+        pad_x, top_y, bottom_clearance = 26, 20, 56
+        card_w = STAGE_W - pad_x * 2
+        card_h = STAGE_H - top_y - bottom_clearance
+        # Soft drop shadow
+        draw.rounded_rectangle(
+            [pad_x + 2, top_y + 4, pad_x + card_w + 2, top_y + card_h + 4],
+            radius=10,
+            fill=(0, 0, 0, 95),
+        )
+        # Crisp white Word paper surface with warm hairline border
+        draw.rounded_rectangle(
+            [pad_x, top_y, pad_x + card_w, top_y + card_h],
+            radius=10,
+            fill=(255, 255, 255, 255),
+            outline=(232, 218, 206, 255),
+            width=1,
+        )
+        inner_w = card_w - 24
+        inner_h = card_h - 20
+        scale = min(inner_w / sw, inner_h / sh)
+        nw, nh = int(round(sw * scale)), int(round(sh * scale))
+        resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
+        px = pad_x + (card_w - nw) // 2
+        py = top_y + (card_h - nh) // 2
+        canvas.paste(resized, (px, py))
+        return canvas.convert("RGB")
 
     # Gentle top-aligned cover (trims only tiny bottom margin for 16:10 -> 16:9)
     if src_ratio < target_ratio:
@@ -414,7 +450,7 @@ CARDS = [
         "en_color": "#E2B49A",
         "eyebrow_color": "#F2A07B",
         "bottom_mode": "pills",
-        "pills": [("8-STEP FLOW", 118), ("SOURCEBLOCK", 126), ("BYOK + LOCAL", 124)],
+        "pills": [("3-STAGE FLOW", 124), ("SOURCEBLOCK", 122), ("BYOK + DEMO", 122)],
         "seed": 3,
         "bg_rgb": (20, 10, 12),
         "icon_svg": '''
@@ -425,11 +461,11 @@ CARDS = [
           <path d="M19 30L22 33L29 27" fill="none" stroke="#E86A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         ''',
         "slides": [
-            (RAW_REPOS / "Doc2Exam__docs__img__09-byok-home.webp", "BYOK 首屏 · 纸墨编辑排版，数据不出浏览器", "top_cover"),
-            (RAW_REPOS / "Doc2Exam__docs__img__02-parsed.webp", "结构化解析 · 程序锁定页码与段落 SourceBlock", "top_cover"),
-            (RAW_REPOS / "Doc2Exam__docs__img__05-points.webp", "候选考点 · 去重抽取，勾选后按固定槽位出题", "top_cover"),
-            (RAW_REPOS / "Doc2Exam__docs__img__06-review.webp", "人工复核门禁 · 逐题对照原文出处确认", "top_cover"),
-            (RAW_REPOS / "Doc2Exam__docs__img__07-export.webp", "双版交付 · 一键导出题目版与答案解析版 Word", "top_cover"),
+            (DOC2EXAM_DEFAULT_DIR / "01-prepare-final.png", "准备出卷 · 载入文档，支持一键出题或先审考点", "top_cover"),
+            (DOC2EXAM_DEFAULT_DIR / "02-points-final.png", "先审考点 · 勾选候选考点，随时展开对照原文", "top_cover"),
+            (DOC2EXAM_DEFAULT_DIR / "03-review-final.png", "人工复核门禁 · 逐题对照 SourceBlock 原文定稿", "top_cover"),
+            (DOC2EXAM_DEFAULT_DIR / "04-export-final.png", "双版交付 · 复核全过，一键导出题目版与答案版", "top_cover"),
+            (DOC2EXAM_DEFAULT_DIR / "05-word-answer.png", "成卷样张 · 答案版自带解析、段落出处与原文", "paper_card"),
         ],
     },
     {
@@ -470,13 +506,52 @@ CARDS = [
 ]
 
 
+def parse_args() -> argparse.Namespace:
+    slugs = [c["slug"] for c in CARDS]
+    parser = argparse.ArgumentParser(
+        description="Build animated WebP previews and embed them into GitHub profile SVG cards."
+    )
+    parser.add_argument(
+        "--only",
+        choices=slugs,
+        help="Rebuild only a single card by slug without touching the other cards.",
+    )
+    parser.add_argument(
+        "--doc2exam-dir",
+        type=Path,
+        default=None,
+        help="Directory containing Doc2Exam 5-frame PNG screenshots (overrides DOC2EXAM_SCREENSHOTS_DIR).",
+    )
+    parser.add_argument(
+        "--quality",
+        type=int,
+        default=74,
+        help="WebP encoding quality (default: 74).",
+    )
+    parser.add_argument(
+        "--fps",
+        type=int,
+        default=12,
+        help="Animated WebP frame rate (default: 12).",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    for spec in CARDS:
+    args = parse_args()
+    targets = [c for c in CARDS if args.only is None or c["slug"] == args.only]
+    for spec in targets:
+        slides = spec["slides"]
+        if spec["slug"] == "doc2exam" and args.doc2exam_dir is not None:
+            src_dir = args.doc2exam_dir.resolve()
+            slides = [(src_dir / p.name, label, mode) for p, label, mode in slides]
         webp = make_animated_webp(
             slug=spec["slug"],
-            slides=spec["slides"],
+            slides=slides,
             bg_rgb=spec["bg_rgb"],
             accent_hex=spec["accent"],
+            fps=args.fps,
+            quality=args.quality,
         )
         svg_text = render_card_svg(spec, webp)
         out_svg = ASSETS / f"card-{spec['slug']}.svg"
