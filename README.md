@@ -7,16 +7,16 @@
 
 <a href="#community"><img src="https://img.shields.io/badge/%E5%85%AC%E4%BC%97%E5%8F%B7%20%C2%B7%20Dawson%E8%81%8AAI%E6%8F%90%E6%95%88-07C160?style=for-the-badge&amp;logo=wechat&amp;logoColor=white" alt="公众号 Dawson聊AI提效" height="30"></a> <a href="#contact"><img src="https://img.shields.io/badge/%E8%81%94%E7%B3%BB%E4%B8%8E%E5%90%88%E4%BD%9C%20%2F%20Contact-1F2937?style=for-the-badge&amp;logo=maildotru&amp;logoColor=white" alt="联系与合作 Contact" height="30"></a>
 
-<img src="assets/divider-compass.svg" width="100%" alt="Section divider for skill-compass">
+<img src="assets/divider-radar.svg" width="100%" alt="Section divider for dawson-skills-radar">
 
-## 🧭 skill-compass · Skill 指北
+## 🧭 dawson-skills-radar · Skill 指北
 
-<a href="https://github.com/dawsondx/skill-compass"><img src="assets/card-compass.svg" width="100%" alt="skill-compass：323 个开源 Agent Skill，装裱成一本能翻的目录。"></a>
+<a href="https://github.com/dawsondx/dawson-skills-radar"><img src="assets/card-radar.svg" width="100%" alt="dawson-skills-radar：337 张开源 Skill 精选，网页逛目录，也能装进 AI 选型。"></a>
 
-<b>323 个开源 Agent Skill，装裱成一本能翻的目录。</b>面向 Claude Code、Cursor、Codex、Gemini CLI 用户，不按技术栈而是按「最终交付物」分 11 类整理——做 PPT、去 AI 味、画架构图、省 Token、公众号排版，全部附真实效果图与一行安装命令。<br>
-<b>A curated visual catalog of 323 open-source Agent Skills.</b> Organized by real deliverable across 11 categories—slides, diagrams, writing, token optimization—with real previews, offline metadata snapshots, and one-line install commands.
+<b>337 张开源 Agent Skill 精选，网页看效果，也能装进 AI 对话选型。</b>收录 323 个独立仓库、11 类产出物与 18 位创作者作品——做 PPT、去 AI 味、画架构图、省 Token、公众号排版，带原图的卡片展示仓库真实效果，其余配逐仓示意图；提供 WorkBuddy 专用版与 Codex / DSH / Claude Code 通用版 ZIP，装进助手后联网自动同步最新目录。<br>
+<b>A curated catalog &amp; in-chat selector for 337 open-source Agent Skills (323 repos, 11 deliverable categories, 18 creators).</b> Browse visual previews online—clearly distinguishing repo demos from bespoke cover illustrations—or install the WorkBuddy / universal ZIP into your AI assistant to compare candidates in chat with live catalog sync.
 
-<a href="https://skills.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Explore_Catalog-在线浏览-3B6EF6?style=for-the-badge" alt="Explore skill-compass online"></a> <a href="https://github.com/dawsondx/skill-compass"><img src="https://img.shields.io/github/stars/dawsondx/skill-compass?style=for-the-badge&amp;logo=github&amp;label=skill-compass&amp;color=F0B429" alt="skill-compass on GitHub"></a>
+<a href="https://skills.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Explore_Catalog-在线浏览-3B6EF6?style=for-the-badge" alt="Explore dawson-skills-radar online"></a> <a href="https://skills.dawsondx.top/#install"><img src="https://img.shields.io/badge/Download_Skill-装进_AI_选型-1D4ED8?style=for-the-badge" alt="Install dawson-skills-radar into AI assistant"></a> <a href="https://github.com/dawsondx/dawson-skills-radar"><img src="https://img.shields.io/github/stars/dawsondx/dawson-skills-radar?style=for-the-badge&amp;logo=github&amp;label=dawson-skills-radar&amp;color=F0B429" alt="dawson-skills-radar on GitHub"></a>
 
 <img src="assets/divider-checkup.svg" width="100%" alt="Section divider for skill-checkup">
 

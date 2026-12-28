@@ -26,6 +26,9 @@ RAW_DSH = RAW_BASE / "dsh-renders"
 DOC2EXAM_DEFAULT_DIR = Path(
     os.environ.get("DOC2EXAM_SCREENSHOTS_DIR", str(SOURCE_DIR / "doc2exam-frames"))
 )
+RADAR_DEFAULT_DIR = Path(
+    os.environ.get("RADAR_SCREENSHOTS_DIR", str(SOURCE_DIR / "radar-frames"))
+)
 
 FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
 FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace'
@@ -359,7 +362,7 @@ def render_card_svg(spec: dict, webp_path: Path) -> str:
     </g>
 
     {zh_svg}
-    <text x="44" y="{en_y}" font-family='{FONT_SERIF}' font-size="15.5" font-style="italic" fill="{en_color}">{spec["en_line"]}</text>
+    <text x="44" y="{en_y}" font-family='{FONT_SERIF}' font-size="{spec.get('en_size', 15.5)}" font-style="italic" fill="{en_color}">{spec["en_line"]}</text>
 
     {bottom_svg}
   </g>
@@ -369,12 +372,14 @@ def render_card_svg(spec: dict, webp_path: Path) -> str:
 
 CARDS = [
     {
-        "slug": "compass",
+        "slug": "radar",
         "num": "01",
-        "category": "AGENT SKILLS CATALOG",
-        "name": "skill-compass",
-        "zh_lines": ["323 个开源 Agent Skill，", "装裱成一本能翻的目录。"],
-        "en_line": "Organized by deliverable, with real previews &amp; 1-line install.",
+        "category": "AGENT SKILLS RADAR",
+        "name": "dawson-skills-radar",
+        "name_size": 28,
+        "en_size": 14.5,
+        "zh_lines": ["337 张开源 Skill 精选，", "网页逛目录，也能装进 AI 选型。"],
+        "en_line": "Browse 337 curated skills online, or install to compare in chat.",
         "left_theme": "dark",
         "left_bg": "#0D1628",
         "right_bg": "#070C17",
@@ -385,7 +390,7 @@ CARDS = [
         "en_color": "#8BA4C7",
         "eyebrow_color": "#60A5FA",
         "bottom_mode": "pills",
-        "pills": [("323 SKILLS", 112), ("11 DELIVERABLES", 148), ("ZERO DEPS", 104)],
+        "pills": [("337 SKILLS", 108), ("11 CATEGORIES", 136), ("WEB + CHAT", 112)],
         "seed": 1,
         "bg_rgb": (11, 18, 32),
         "icon_svg": '''
@@ -395,10 +400,11 @@ CARDS = [
           <circle cx="24" cy="24" r="2.4" fill="#F0B429"/>
         ''',
         "slides": [
-            (RAW_REPOS / "skill-compass__docs__img__hero-home.webp", "首页 · 按 11 类最终产出物快速检索", "top_cover"),
-            (RAW_REPOS / "skill-compass__docs__img__gallery.webp", "画廊视图 · 真实效果图与逐仓封面混排", "top_cover"),
-            (RAW_REPOS / "skill-compass__docs__img__drawer.webp", "详情抽屉 · 一行命令即插即用", "top_cover"),
-            (RAW_REPOS / "skill-compass__docs__img__dark.webp", "暗色模式 · D 键一键切换主题", "top_cover"),
+            (RADAR_DEFAULT_DIR / "hero-home.webp", "首页 · 场景搜索、双版安装入口与本周热度榜", "contain"),
+            (RADAR_DEFAULT_DIR / "install-workbuddy.webp", "装进 AI · WorkBuddy / 通用版 ZIP 对话选型", "contain"),
+            (RADAR_DEFAULT_DIR / "gallery.webp", "画廊视图 · 11 类交付物，原图与示意图清晰标注", "contain"),
+            (RADAR_DEFAULT_DIR / "drawer.webp", "详情抽屉 · 效果预览、源码透视与安装指引", "contain"),
+            (RADAR_DEFAULT_DIR / "dark.webp", "暗色纸墨模式 · D 键一键切换主题", "contain"),
         ],
     },
     {
@@ -516,6 +522,12 @@ def parse_args() -> argparse.Namespace:
         help="Rebuild only a single card by slug without touching the other cards.",
     )
     parser.add_argument(
+        "--radar-dir",
+        type=Path,
+        default=None,
+        help="Directory containing dawson-skills-radar 5-frame WebP screenshots (overrides RADAR_SCREENSHOTS_DIR).",
+    )
+    parser.add_argument(
         "--doc2exam-dir",
         type=Path,
         default=None,
@@ -541,7 +553,10 @@ def main() -> None:
     targets = [c for c in CARDS if args.only is None or c["slug"] == args.only]
     for spec in targets:
         slides = spec["slides"]
-        if spec["slug"] == "doc2exam" and args.doc2exam_dir is not None:
+        if spec["slug"] == "radar" and args.radar_dir is not None:
+            src_dir = args.radar_dir.resolve()
+            slides = [(src_dir / p.name, label, mode) for p, label, mode in slides]
+        elif spec["slug"] == "doc2exam" and args.doc2exam_dir is not None:
             src_dir = args.doc2exam_dir.resolve()
             slides = [(src_dir / p.name, label, mode) for p, label, mode in slides]
         webp = make_animated_webp(

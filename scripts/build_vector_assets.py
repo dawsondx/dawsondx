@@ -25,7 +25,7 @@ def build_header() -> str:
     w, h = 1300, 210
     grid = grid_paths(w, h, 26)
     chapters = [
-        ("01", "SKILL-COMPASS", "#4C8DFF", 552),
+        ("01", "SKILLS-RADAR", "#4C8DFF", 552),
         ("02", "SKILL-CHECKUP", "#0F9D7A", 726),
         ("03", "DOC2EXAM", "#E86A4A", 900),
         ("04", "DSH-PLUGINS", "#4D6BFE", 1074),
@@ -239,7 +239,7 @@ def build_footer() -> str:
 def main() -> None:
     (ASSETS / "header.svg").write_text(build_header(), encoding="utf-8")
     dividers = [
-        ("divider-compass.svg", "#4C8DFF", "Section divider for skill-compass"),
+        ("divider-radar.svg", "#4C8DFF", "Section divider for dawson-skills-radar"),
         ("divider-checkup.svg", "#0F9D7A", "Section divider for skill-checkup"),
         ("divider-doc2exam.svg", "#E86A4A", "Section divider for Doc2Exam"),
         ("divider-dsh.svg", "#4D6BFE", "Section divider for DeepSeek Harness plugins"),
