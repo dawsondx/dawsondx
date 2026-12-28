@@ -18,27 +18,27 @@
 
 <a href="https://skills.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Explore_Catalog-在线浏览-3B6EF6?style=for-the-badge" alt="Explore dawson-skills-radar online"></a> <a href="https://skills.dawsondx.top/#install"><img src="https://img.shields.io/badge/Download_Skill-装进_AI_选型-1D4ED8?style=for-the-badge" alt="Install dawson-skills-radar into AI assistant"></a> <a href="https://github.com/dawsondx/dawson-skills-radar"><img src="https://img.shields.io/github/stars/dawsondx/dawson-skills-radar?style=for-the-badge&amp;logo=github&amp;label=dawson-skills-radar&amp;color=F0B429" alt="dawson-skills-radar on GitHub"></a>
 
-<img src="assets/divider-checkup.svg" width="100%" alt="Section divider for skill-checkup">
+<img src="assets/divider-checkup.svg" width="100%" alt="Section divider for dawson-skill-checkup">
 
-## 🩺 skill-checkup · Skill 深度体检工作台
+## 🩺 dawson-skill-checkup · Skill 深度体检工作台
 
-<a href="https://github.com/dawsondx/skill-checkup"><img src="assets/card-checkup.svg" width="100%" alt="skill-checkup：把臃肿的上下文，一键瘦身 84%。"></a>
+<a href="https://github.com/dawsondx/dawson-skill-checkup"><img src="assets/card-checkup.svg" width="100%" alt="dawson-skill-checkup：把臃肿的上下文，一键瘦身 84%。"></a>
 
 <b>把臃肿的上下文，一键瘦身 84%。</b>跨工具扫描 Claude Code、Codex、Cursor、Antigravity 等 7 类环境里的隐藏关闭配置与真实调用频次，生成离线交互 HTML 体检工作台；勾选去留后一键复制自然语言指令交回 AI 自动备份、瘦身与验收。<br>
 <b>Cut bloated Agent Skill context by 84% without touching the terminal.</b> Audits hidden disable configs and real invocation logs across 7 AI tools into an offline HTML workbench, then generates a copy-paste instruction for your AI to safely clean up and verify.
 
-<a href="https://github.com/dawsondx/skill-checkup#快速开始"><img src="https://img.shields.io/badge/▶_Quick_Start-快速开始-0F9D7A?style=for-the-badge" alt="skill-checkup quick start"></a> <a href="https://github.com/dawsondx/skill-checkup"><img src="https://img.shields.io/github/stars/dawsondx/skill-checkup?style=for-the-badge&amp;logo=github&amp;label=skill-checkup&amp;color=34D399" alt="skill-checkup on GitHub"></a>
+<a href="https://github.com/dawsondx/dawson-skill-checkup#快速开始"><img src="https://img.shields.io/badge/▶_Quick_Start-快速开始-0F9D7A?style=for-the-badge" alt="dawson-skill-checkup quick start"></a> <a href="https://github.com/dawsondx/dawson-skill-checkup"><img src="https://img.shields.io/github/stars/dawsondx/dawson-skill-checkup?style=for-the-badge&amp;logo=github&amp;label=dawson-skill-checkup&amp;color=34D399" alt="dawson-skill-checkup on GitHub"></a>
 
-<img src="assets/divider-doc2exam.svg" width="100%" alt="Section divider for Doc2Exam">
+<img src="assets/divider-doc2exam.svg" width="100%" alt="Section divider for dawson-doc2exam">
 
-## 📝 Doc2Exam · AI 出题精灵
+## 📝 dawson-doc2exam · AI 出题精灵
 
-<a href="https://github.com/dawsondx/Doc2Exam"><img src="assets/card-doc2exam.svg" width="100%" alt="Doc2Exam：制度文档进，可追溯的双版 Word 试卷出。"></a>
+<a href="https://github.com/dawsondx/dawson-doc2exam"><img src="assets/card-doc2exam.svg" width="100%" alt="dawson-doc2exam：制度文档进，可追溯的双版 Word 试卷出。"></a>
 
 <b>制度文档进，可追溯的双版 Word 试卷出。</b>新版三阶段工作台把出题链路改造成「准备出卷 → 人工复核门禁 → 双版交付」：支持一键出题与先审考点双路径，程序级 `SourceBlock` 锁定原文页码与段落，线上提供自带 Key 正式版与一键免 Key 模拟体验，复核通过后一键导出题目版与答案解析版双 Word。<br>
 <b>Turn PDF/DOCX policy manuals into auditable Word exams.</b> A streamlined 3-stage workbench (prepare, human review gate, dual Word export) with one-click generation or point-first selection, deterministic `SourceBlock` provenance, and both browser BYOK and zero-key interactive demo.
 
-<a href="https://doc2exam.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Try_Online_BYOK-在线体验-B93829?style=for-the-badge" alt="Try Doc2Exam online"></a> <a href="https://doc2exam.dawsondx.top/demo/"><img src="https://img.shields.io/badge/Free_Demo-免Key体验-4A252A?style=for-the-badge" alt="Try Doc2Exam zero-key demo"></a> <a href="https://github.com/dawsondx/Doc2Exam"><img src="https://img.shields.io/github/stars/dawsondx/Doc2Exam?style=for-the-badge&amp;logo=github&amp;label=Doc2Exam&amp;color=E86A4A" alt="Doc2Exam on GitHub"></a>
+<a href="https://doc2exam.dawsondx.top/"><img src="https://img.shields.io/badge/▶_Try_Online_BYOK-在线体验-B93829?style=for-the-badge" alt="Try dawson-doc2exam online"></a> <a href="https://doc2exam.dawsondx.top/demo/"><img src="https://img.shields.io/badge/Free_Demo-免Key体验-4A252A?style=for-the-badge" alt="Try dawson-doc2exam zero-key demo"></a> <a href="https://github.com/dawsondx/dawson-doc2exam"><img src="https://img.shields.io/github/stars/dawsondx/dawson-doc2exam?style=for-the-badge&amp;logo=github&amp;label=dawson-doc2exam&amp;color=E86A4A" alt="dawson-doc2exam on GitHub"></a>
 
 <img src="assets/divider-dsh.svg" width="100%" alt="Section divider for DeepSeek Harness plugins">
 

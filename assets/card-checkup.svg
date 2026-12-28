@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 360" width="1300" height="360" role="img" aria-labelledby="ct cd">
-  <title id="ct">skill-checkup：把臃肿的上下文，一键瘦身 84%。</title>
+  <title id="ct">dawson-skill-checkup：把臃肿的上下文，一键瘦身 84%。</title>
   <desc id="cd">Audit hidden configs &amp; real usage, hand fixes back to AI.</desc>
   <style>
     @keyframes rec {
@@ -51,7 +51,7 @@
           <rect x="0" y="0" width="48" height="48" rx="12" fill="#0F9D7A"/>
           <path d="M12 25H18L21.5 16L26.5 32L30 25H36" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         
-      <text x="64" y="34" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="36" font-weight="800" letter-spacing="-0.6" fill="#0D2420">skill-checkup</text>
+      <text x="64" y="34" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="28" font-weight="800" letter-spacing="-0.6" fill="#0D2420">dawson-skill-checkup</text>
     </g>
 
     <text x="44" y="192" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="21" font-weight="700" fill="#0D2420">把臃肿的上下文，</text><text x="44" y="222" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="21" font-weight="700" fill="#0D2420">一键瘦身 84%。</text>

@@ -411,7 +411,8 @@ CARDS = [
         "slug": "checkup",
         "num": "02",
         "category": "SKILL DIAGNOSTICS",
-        "name": "skill-checkup",
+        "name": "dawson-skill-checkup",
+        "name_size": 28,
         "zh_lines": ["把臃肿的上下文，", "一键瘦身 84%。"],
         "en_line": "Audit hidden configs &amp; real usage, hand fixes back to AI.",
         "left_theme": "light",
@@ -442,7 +443,8 @@ CARDS = [
         "slug": "doc2exam",
         "num": "03",
         "category": "DETERMINISTIC AI",
-        "name": "Doc2Exam",
+        "name": "dawson-doc2exam",
+        "name_size": 28,
         "zh_lines": ["制度文档进，可追溯的", "双版 Word 试卷出。"],
         "en_line": "Programmatic SourceBlock provenance + human review gate.",
         "left_theme": "dark",
@@ -531,7 +533,12 @@ def parse_args() -> argparse.Namespace:
         "--doc2exam-dir",
         type=Path,
         default=None,
-        help="Directory containing Doc2Exam 5-frame PNG screenshots (overrides DOC2EXAM_SCREENSHOTS_DIR).",
+        help="Directory containing dawson-doc2exam 5-frame PNG screenshots (overrides DOC2EXAM_SCREENSHOTS_DIR).",
+    )
+    parser.add_argument(
+        "--reuse-webp",
+        action="store_true",
+        help="Reuse existing assets/source/preview-<slug>.webp without rebuilding animated WebP frames.",
     )
     parser.add_argument(
         "--quality",
@@ -559,14 +566,19 @@ def main() -> None:
         elif spec["slug"] == "doc2exam" and args.doc2exam_dir is not None:
             src_dir = args.doc2exam_dir.resolve()
             slides = [(src_dir / p.name, label, mode) for p, label, mode in slides]
-        webp = make_animated_webp(
-            slug=spec["slug"],
-            slides=slides,
-            bg_rgb=spec["bg_rgb"],
-            accent_hex=spec["accent"],
-            fps=args.fps,
-            quality=args.quality,
-        )
+        if args.reuse_webp:
+            webp = SOURCE_DIR / f"preview-{spec['slug']}.webp"
+            if not webp.exists():
+                raise FileNotFoundError(f"Expected existing WebP preview at {webp}")
+        else:
+            webp = make_animated_webp(
+                slug=spec["slug"],
+                slides=slides,
+                bg_rgb=spec["bg_rgb"],
+                accent_hex=spec["accent"],
+                fps=args.fps,
+                quality=args.quality,
+            )
         svg_text = render_card_svg(spec, webp)
         out_svg = ASSETS / f"card-{spec['slug']}.svg"
         out_svg.write_text(svg_text, encoding="utf-8")

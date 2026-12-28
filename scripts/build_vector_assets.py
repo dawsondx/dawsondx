@@ -240,8 +240,8 @@ def main() -> None:
     (ASSETS / "header.svg").write_text(build_header(), encoding="utf-8")
     dividers = [
         ("divider-radar.svg", "#4C8DFF", "Section divider for dawson-skills-radar"),
-        ("divider-checkup.svg", "#0F9D7A", "Section divider for skill-checkup"),
-        ("divider-doc2exam.svg", "#E86A4A", "Section divider for Doc2Exam"),
+        ("divider-checkup.svg", "#0F9D7A", "Section divider for dawson-skill-checkup"),
+        ("divider-doc2exam.svg", "#E86A4A", "Section divider for dawson-doc2exam"),
         ("divider-dsh.svg", "#4D6BFE", "Section divider for DeepSeek Harness plugins"),
         ("divider-end.svg", "#F0B429", "Closing section divider"),
     ]

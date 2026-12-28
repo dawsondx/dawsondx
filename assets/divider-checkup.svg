@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 44" width="1300" height="44" role="img" aria-labelledby="dt">
-  <title id="dt">Section divider for skill-checkup</title>
+  <title id="dt">Section divider for dawson-skill-checkup</title>
   <style>
     @keyframes sw {
       0% { transform: translateX(0); }
