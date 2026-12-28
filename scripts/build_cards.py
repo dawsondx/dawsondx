@@ -90,14 +90,13 @@ def fit_screenshot(img_path: Path, bg_rgb: tuple[int, int, int], mode: str = "to
         canvas.paste(resized, (px, py))
         return canvas.convert("RGB")
 
-    # Gentle top-aligned cover (trims only tiny bottom margin for 16:10 -> 16:9)
+    # Gentle top-aligned cover (trims only bottom margin so topbar is never sliced)
     if src_ratio < target_ratio:
         scale = STAGE_W / sw
         nw = STAGE_W
         nh = int(round(sh * scale))
         resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
-        # Keep top portion intact so page headers & primary controls are never cut
-        crop_y = min(max(0, (nh - STAGE_H) // 5), max(0, nh - STAGE_H))
+        crop_y = 0 if mode == "top_exact" else min(max(0, (nh - STAGE_H) // 5), max(0, nh - STAGE_H))
         return resized.crop((0, crop_y, STAGE_W, crop_y + STAGE_H))
     else:
         scale = STAGE_H / sh
@@ -427,10 +426,10 @@ CARDS = [
           <path d="M12 25H18L21.5 16L26.5 32L30 25H36" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         ''',
         "slides": [
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-overview.png", "第 1 步 · 实时 Token 仪表盘与膨胀源解剖", "top_cover"),
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-reenable.png", "第 2 步 · 揪出被悄悄关闭的隐藏配置", "top_cover"),
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-triage.png", "第 3 步 · 四种处置策略按需批量瘦身", "top_cover"),
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-handoff.png", "第 4 步 · 一键复制自然语言指令交回 AI 执行", "top_cover"),
+            (RAW_REPOS / "skill-checkup__assets__readme__screen-overview.png", "第 1 步 · 百分制健康分仪表与重复膨胀诊断", "top_exact"),
+            (RAW_REPOS / "skill-checkup__assets__readme__screen-reenable.png", "第 2 步 · 异常关闭排查与衣柜暂存唤醒", "top_exact"),
+            (RAW_REPOS / "skill-checkup__assets__readme__screen-triage.png", "第 3 步 · 直出用途简介，勾选按需批量瘦身", "top_exact"),
+            (RAW_REPOS / "skill-checkup__assets__readme__screen-handoff.png", "第 4 步 · 一键复制增量指令交回 AI 执行", "top_exact"),
         ],
     },
     {
