@@ -24,10 +24,10 @@
 
 <a href="https://github.com/dawsondx/dawson-skill-checkup"><img src="assets/card-checkup.svg" width="100%" alt="dawson-skill-checkup：把臃肿的上下文，一键瘦身 84%。"></a>
 
-<b>把臃肿的上下文，一键瘦身 84%。</b>跨工具扫描 Claude Code、Codex、Cursor、Antigravity 等 7 类环境里的隐藏关闭配置与真实调用频次，生成离线交互 HTML 体检工作台；勾选去留后一键复制自然语言指令交回 AI 自动备份、瘦身与验收。<br>
-<b>Cut bloated Agent Skill context by 84% without touching the terminal.</b> Audits hidden disable configs and real invocation logs across 7 AI tools into an offline HTML workbench, then generates a copy-paste instruction for your AI to safely clean up and verify.
+<b>把臃肿的上下文，一键瘦身 84%。</b>跨工具扫描 Claude Code、Codex、Cursor、Antigravity 等 7 类环境里的隐藏关闭配置与真实调用频次，生成暖纸 / 暗房双主题离线交互 HTML 体检工作台（按 `D` 键切换主题）；勾选去留后一键复制自然语言指令交回 AI 自动备份、瘦身与验收。<br>
+<b>Cut bloated Agent Skill context by 84% without touching the terminal.</b> Audits hidden disable configs and real invocation logs across 7 AI tools into a warm-paper &amp; dark-ink offline HTML workbench, then generates a copy-paste instruction for your AI to safely clean up and verify.
 
-<a href="https://github.com/dawsondx/dawson-skill-checkup#快速开始"><img src="https://img.shields.io/badge/▶_Quick_Start-快速开始-0F9D7A?style=for-the-badge" alt="dawson-skill-checkup quick start"></a> <a href="https://github.com/dawsondx/dawson-skill-checkup"><img src="https://img.shields.io/github/stars/dawsondx/dawson-skill-checkup?style=for-the-badge&amp;logo=github&amp;label=dawson-skill-checkup&amp;color=34D399" alt="dawson-skill-checkup on GitHub"></a>
+<a href="https://github.com/dawsondx/dawson-skill-checkup#快速开始"><img src="https://img.shields.io/badge/▶_Quick_Start-快速开始-0F5F58?style=for-the-badge" alt="dawson-skill-checkup quick start"></a> <a href="https://github.com/dawsondx/dawson-skill-checkup"><img src="https://img.shields.io/github/stars/dawsondx/dawson-skill-checkup?style=for-the-badge&amp;logo=github&amp;label=dawson-skill-checkup&amp;color=D9553A" alt="dawson-skill-checkup on GitHub"></a>
 
 <img src="assets/divider-doc2exam.svg" width="100%" alt="Section divider for dawson-doc2exam">
 

@@ -29,6 +29,9 @@ DOC2EXAM_DEFAULT_DIR = Path(
 RADAR_DEFAULT_DIR = Path(
     os.environ.get("RADAR_SCREENSHOTS_DIR", str(SOURCE_DIR / "radar-frames"))
 )
+CHECKUP_DEFAULT_DIR = Path(
+    os.environ.get("CHECKUP_SCREENSHOTS_DIR", str(SOURCE_DIR / "checkup-frames"))
+)
 
 FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
 FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace'
@@ -416,27 +419,28 @@ CARDS = [
         "zh_lines": ["把臃肿的上下文，", "一键瘦身 84%。"],
         "en_line": "Audit hidden configs &amp; real usage, hand fixes back to AI.",
         "left_theme": "light",
-        "left_bg": "#E8F5F0",
-        "right_bg": "#081414",
-        "accent": "#0F9D7A",
-        "accent_soft": "#34D399",
-        "title_color": "#0D2420",
-        "sub_color": "#3C625B",
-        "en_color": "#0F7A60",
-        "eyebrow_color": "#0D8A6B",
+        "left_bg": "#F7F3EA",
+        "right_bg": "#15120E",
+        "accent": "#0F5F58",
+        "accent_soft": "#5FB3A3",
+        "title_color": "#17130E",
+        "sub_color": "#57503F",
+        "en_color": "#0F5F58",
+        "eyebrow_color": "#D9553A",
         "bottom_mode": "metrics",
         "metrics": [("-84%", "context tokens"), ("7", "AI tools scanned"), ("0", "dependencies")],
         "seed": 2,
-        "bg_rgb": (10, 20, 22),
+        "bg_rgb": (21, 18, 14),
         "icon_svg": '''
-          <rect x="0" y="0" width="48" height="48" rx="12" fill="#0F9D7A"/>
+          <rect x="0" y="0" width="48" height="48" rx="12" fill="#0F5F58"/>
           <path d="M12 25H18L21.5 16L26.5 32L30 25H36" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         ''',
         "slides": [
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-overview.png", "第 1 步 · 百分制健康分仪表与重复膨胀诊断", "top_exact"),
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-reenable.png", "第 2 步 · 异常关闭排查与衣柜暂存唤醒", "top_exact"),
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-triage.png", "第 3 步 · 直出用途简介，勾选按需批量瘦身", "top_exact"),
-            (RAW_REPOS / "skill-checkup__assets__readme__screen-handoff.png", "第 4 步 · 一键复制增量指令交回 AI 执行", "top_exact"),
+            (CHECKUP_DEFAULT_DIR / "screen-overview.png", "第 1 步 · 暖纸健康分仪表盘与膨胀源诊断", "top_exact"),
+            (CHECKUP_DEFAULT_DIR / "screen-reenable.png", "第 2 步 · 隐藏关闭排查与一键恢复", "top_exact"),
+            (CHECKUP_DEFAULT_DIR / "screen-triage.png", "第 3 步 · 逐项决策勾选与批量瘦身", "top_exact"),
+            (CHECKUP_DEFAULT_DIR / "screen-handoff.png", "第 4 步 · 一键复制自然语言指令交回 AI", "top_exact"),
+            (CHECKUP_DEFAULT_DIR / "screen-dark.png", "暗房墨色模式 · D 键圆形扩散一键切换", "top_exact"),
         ],
     },
     {
@@ -530,6 +534,12 @@ def parse_args() -> argparse.Namespace:
         help="Directory containing dawson-skills-radar 5-frame WebP screenshots (overrides RADAR_SCREENSHOTS_DIR).",
     )
     parser.add_argument(
+        "--checkup-dir",
+        type=Path,
+        default=None,
+        help="Directory containing dawson-skill-checkup 5-frame PNG screenshots (overrides CHECKUP_SCREENSHOTS_DIR).",
+    )
+    parser.add_argument(
         "--doc2exam-dir",
         type=Path,
         default=None,
@@ -562,6 +572,9 @@ def main() -> None:
         slides = spec["slides"]
         if spec["slug"] == "radar" and args.radar_dir is not None:
             src_dir = args.radar_dir.resolve()
+            slides = [(src_dir / p.name, label, mode) for p, label, mode in slides]
+        elif spec["slug"] == "checkup" and args.checkup_dir is not None:
+            src_dir = args.checkup_dir.resolve()
             slides = [(src_dir / p.name, label, mode) for p, label, mode in slides]
         elif spec["slug"] == "doc2exam" and args.doc2exam_dir is not None:
             src_dir = args.doc2exam_dir.resolve()
